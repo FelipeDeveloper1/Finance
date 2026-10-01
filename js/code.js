@@ -1,32 +1,36 @@
+// Modal content and values
+const content = {
+    close: document.createElement("span"),
+    salarioModalText: document.createTextNode("Adicione o seu salario: "),
+    salarioModalTextBox: document.createElement("input"),
+    comissaoModalText: document.createTextNode("Adcione comissão: "),
+    comissaoModalTextBox: document.createElement("input"),
+    submit: document.createElement("input"),
+}
+
+// insert data on values
+content.salarioModalTextBox.type = "text"
+content.close.textContent = "X"
+content.submit.type = "submit"
+
+
+
 class SalaryModal {
-    constructor(ButtonSalario, body) {
+    constructor(ButtonSalario, body, salaryModal) {
         // Variables
         this.ButtonSalario = document.querySelector(ButtonSalario)
         this.body = document.querySelector(body)
-        this.salarioModal = document.createElement("div")
+        this.salarioModal = document.querySelector(salaryModal)
+
 
     }
 
     // functions
     criar = () => {
-        // Creating Modal 
+        this.salarioModal.replaceChildren()
+        this.salarioModal.classList.remove("disable")
+            // Creating Modal 
         const contentModal = document.createElement("div")
-
-        // Content Modal Object
-        const content = {
-            close: document.createElement("span"),
-            salarioModalText: document.createTextNode("Adicione o seu salario: "),
-            salarioModalTextBox: document.createElement("input"),
-            comissaoModalText: document.createTextNode("Adcione comissão: "),
-            comissaoModalTextBox: document.createElement("input"),
-            submit: document.createElement("input"),
-        }
-
-        // insert data on values
-        content.salarioModalTextBox.type = "text"
-        content.close.textContent = "X"
-        content.submit.type = "submit"
-
 
         // inserting the content on Modal 
 
@@ -40,7 +44,6 @@ class SalaryModal {
 
         // inserting style on content
 
-        this.salarioModal.classList.add("salaryModal")
         contentModal.classList.add("contentModal")
 
         // eventListener
@@ -50,11 +53,15 @@ class SalaryModal {
     }
 
     open = () => {
-        this.criar()
+        this.salarioModal.classList.contains("disable") ? this.criar() : console.error('err')
+
     }
 
     fechar = () => {
+        this.salarioModal.replaceChildren()
+        this.salarioModal.classList.add("disable")
         this.salarioModal.remove()
+
     }
 }
 
@@ -65,7 +72,7 @@ class SalaryModal {
 
 
 
-const Modal = new SalaryModal('.btn_salario', 'body')
+const Modal = new SalaryModal('.btn_salario', 'body', '.salaryModal')
 Modal.ButtonSalario.addEventListener('click', () => {
     Modal.open()
     console.log(Modal)
