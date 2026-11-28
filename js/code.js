@@ -45,6 +45,8 @@ class SalaryModal {
         // inserting style on content
 
         contentModal.classList.add("contentModal")
+        content.submit.classList.add("buttonsubmit")
+        console.log(content.submit)
 
         // eventListener
         content.close.addEventListener('click', () => {

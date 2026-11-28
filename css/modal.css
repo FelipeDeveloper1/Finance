@@ -5,8 +5,8 @@
     z-index: 1000;
     width: 30vw;
     height: 30vh;
-    /* width: min(90%, 600px); */
-    /* min-height: 350px; */
+    width: min(90%, 600px);
+    min-height: 350px;
     padding: clamp(1rem, 2vw, 1rem);
     box-sizing: border-box;
     border: 1px solid rgba(120, 190, 215, 0.35);
@@ -35,10 +35,68 @@
 .contentModal {
     display: flex;
     flex-direction: column;
-    align-items: start;
-    height: 100%;
-    width: 100%;
-    background-color: tomato;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px;
+    box-sizing: border-box;
+    border: 1px solid white;
+}
+
+.contentModal label {
+    margin-top: 14px;
+    font-size: 0.95rem;
+}
+
+
+/* Base dos inputs */
+
+.contentModal input {
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+    color: #222;
+    outline: none;
+    max-width: 100%;
+}
+
+.contentModal input:focus {
+    border-color: #4fc3f7;
+}
+
+
+/* 1º input (salário): valor maior, então mais largo */
+
+.contentModal input:nth-of-type(1) {
+    width: 50%;
+}
+
+
+/* 2º input (comissão): valor pequeno, então mais curto */
+
+.contentModal input:nth-of-type(2) {
+    width: 50%;
+}
+
+
+/* Botão */
+
+.buttonsubmit {
+    margin-top: 30px;
+    padding: 8px 22px;
+    background: #4fc3f7;
+    color: #0f2f45;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.buttonsubmit:hover {
+    background: #81d4fa;
 }
 
 .disable {
