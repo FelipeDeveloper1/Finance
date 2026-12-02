@@ -57,8 +57,7 @@
         </div>
     </aside>
 
-    <!-- Modal -->
-    <div class="salaryModal disable"></div>
+
 
     <main>
         <section class="budget">
@@ -89,6 +88,8 @@
                 </div>
             </div>
         </section>
+
+
         <section class="data">
             <div class="data_content">
                 <div class="data_info">
@@ -101,9 +102,45 @@
                 </div>
             </div>
         </section>
+
+        <dialog id="modal-renda" class="modal" aria-labelledby="modal-title">
+            <form method="dialog">
+                <header class="modal__header">
+                    <div>
+                        <h2 id="modal-title">Renda mensal</h2>
+                        <p class="modal__subtitle">Informe seus ganhos para calcularmos seu saldo.</p>
+                    </div>
+                    <button type="button" class="modal_close" aria-label="Fechar" data-fechar>✕</button>
+                </header>
+
+                <div class="content_modal">
+                    <div class="field">
+                        <label for="salary">Salário</label>
+                        <div class="field__control">
+                            <span class="field__prefix">R$</span>
+                            <input type="number" name="salario" id="salary" placeholder="0,00" step="0.01" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="comission">Comissão <small>(opcional)</small></label>
+                        <div class="field__control">
+                            <span class="field__prefix">R$</span>
+                            <input type="number" name="comissao" id="comission" placeholder="0,00" step="0.01" min="0">
+                        </div>
+                        <span class="field__hint">Valor médio recebido por mês</span>
+                    </div>
+                </div>
+
+                <footer class="modal__actions">
+                    <button type="button" class="btn btn--ghost" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Salvar renda</button>
+                </footer>
+            </form>
+        </dialog>
     </main>
 
+    <script src="../js/code.js"></script>
 </body>
-<script src="../js/code.js"></script>
 
 </html>

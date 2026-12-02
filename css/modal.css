@@ -1,104 +1,307 @@
-.salaryModal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    z-index: 1000;
-    width: 30vw;
-    height: 30vh;
-    width: min(90%, 600px);
-    min-height: 350px;
-    padding: clamp(1rem, 2vw, 1rem);
-    box-sizing: border-box;
-    border: 1px solid rgba(120, 190, 215, 0.35);
-    border-radius: 18px;
-    background: linear-gradient( 145deg, #164b63 0%, #123e54 55%, #0e3347 100%);
-    color: #f1f8fa;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transform: translate(-50%, -50%);
-}
-
-
-/* Camada de fundo */
-
-
-/* 
-.salaryModal::before {
-    content: "";
+.modal {
     position: fixed;
     inset: 0;
-    z-index: -1;
-    background: rgba(1, 6, 9, 0.55);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-} */
+    margin: auto;
+    width: min(440px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+}
 
-.contentModal {
+
+/* ---------- Tokens (ajuste ao seu style.css, se já tiver variáveis) ---------- */
+
+.modal {
+    --m-bg-top: #12526d;
+    --m-bg-bottom: #0b2b3d;
+    --m-border: rgba(130, 205, 235, 0.22);
+    --m-text: #eaf6fb;
+    --m-muted: rgba(234, 246, 251, 0.65);
+    --m-accent: #5cc8ff;
+    --m-accent-ink: #062433;
+    --m-field-bg: rgba(255, 255, 255, 0.06);
+    --m-field-border: rgba(130, 205, 235, 0.28);
+    --m-danger: #ff7b7b;
+}
+
+
+/* ---------- Caixa do dialog ---------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(460px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 0;
+    border: 1px solid var(--m-border);
+    border-radius: 20px;
+    color: var(--m-text);
+    background: linear-gradient(145deg, var(--m-bg-top), var(--m-bg-bottom));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.modal form {
+    padding: 28px;
+}
+
+
+/* ---------- Overlay ---------- */
+
+.modal::backdrop {
+    background: rgba(2, 12, 20, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+
+/* ---------- Animação de entrada/saída ---------- */
+
+.modal,
+.modal::backdrop {
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+.modal {
+    transform: translateY(12px) scale(0.98);
+}
+
+.modal[open],
+.modal[open]::backdrop {
+    opacity: 1;
+}
+
+.modal[open] {
+    transform: translateY(0) scale(1);
+}
+
+@starting-style {
+    .modal[open],
+    .modal[open]::backdrop {
+        opacity: 0;
+    }
+    .modal[open] {
+        transform: translateY(12px) scale(0.98);
+    }
+}
+
+
+/* ---------- Cabeçalho ---------- */
+
+.modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.modal__header h2 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.modal__subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--m-muted);
+}
+
+.modal_close {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--m-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.modal_close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--m-text);
+}
+
+
+/* ---------- Campos ---------- */
+
+.content_modal {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.field label small {
+    font-weight: 400;
+    color: var(--m-muted);
+}
+
+.field__control {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    padding: 24px;
-    box-sizing: border-box;
-    border: 1px solid white;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--m-field-border);
+    border-radius: 12px;
+    background: var(--m-field-bg);
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
-.contentModal label {
-    margin-top: 14px;
-    font-size: 0.95rem;
+.field__control:hover {
+    background: rgba(255, 255, 255, 0.09);
 }
 
+.field__control:focus-within {
+    border-color: var(--m-accent);
+    box-shadow: 0 0 0 3px rgba(92, 200, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+}
 
-/* Base dos inputs */
+.field__prefix {
+    color: var(--m-muted);
+    font-weight: 600;
+    user-select: none;
+}
 
-.contentModal input {
-    box-sizing: border-box;
-    padding: 8px 10px;
-    border: 2px solid transparent;
-    border-radius: 6px;
+.field__control input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--m-text);
+    font: inherit;
     font-size: 1rem;
-    background: #fff;
-    color: #222;
-    outline: none;
-    max-width: 100%;
 }
 
-.contentModal input:focus {
-    border-color: #4fc3f7;
+.field__control input::placeholder {
+    color: rgba(234, 246, 251, 0.35);
 }
 
 
-/* 1º input (salário): valor maior, então mais largo */
+/* remove setinhas do input number */
 
-.contentModal input:nth-of-type(1) {
-    width: 50%;
+.field__control input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.field__control input::-webkit-outer-spin-button,
+.field__control input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.field__hint {
+    font-size: 0.8rem;
+    color: var(--m-muted);
 }
 
 
-/* 2º input (comissão): valor pequeno, então mais curto */
+/* estado de erro (aplicado só depois que o usuário interage) */
 
-.contentModal input:nth-of-type(2) {
-    width: 50%;
+.field__control:has(input:user-invalid) {
+    border-color: var(--m-danger);
+    box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.18);
 }
 
 
-/* Botão */
+/* ---------- Ações ---------- */
 
-.buttonsubmit {
-    margin-top: 30px;
-    padding: 8px 22px;
-    background: #4fc3f7;
-    color: #0f2f45;
-    font-weight: bold;
-    border: none;
-    border-radius: 6px;
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--m-border);
+}
+
+.btn {
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s, filter 0.15s;
 }
 
-.buttonsubmit:hover {
-    background: #81d4fa;
+.btn:active {
+    transform: scale(0.97);
 }
 
-.disable {
-    display: none;
+.btn--primary {
+    border: 0;
+    background: var(--m-accent);
+    color: var(--m-accent-ink);
+}
+
+.btn--primary:hover {
+    filter: brightness(1.08);
+}
+
+.btn--ghost {
+    border: 1px solid var(--m-field-border);
+    background: transparent;
+    color: var(--m-text);
+}
+
+.btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ---------- Foco visível para teclado ---------- */
+
+.modal__close:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--m-accent);
+    outline-offset: 2px;
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+    .modal form {
+        padding: 22px;
+    }
+    .modal__actions {
+        flex-direction: column-reverse;
+    }
+    .btn {
+        width: 100%;
+    }
+}
+
+
+/* ---------- Respeita quem desativa animações ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .modal,
+    .modal::backdrop,
+    .btn {
+        transition: none;
+    }
 }
